@@ -2,7 +2,7 @@
     <div class="headerCart">
         <!-- @click.prevent: 阻止a标签跳转，仅执行函数handleCart -->
         <router-link to="/cart"> 
-            <span>购物车<span v-if="cartItemsCount!=0">{{cartItemsCount}}</span></span>
+            <span>购物车    <span v-if="cartItemsCount!=0">{{cartItemsCount}}件商品 </span></span>
         </router-link>
     </div>
 </template>
@@ -33,7 +33,7 @@ export default {
 .headerCart {
     float: left; 
     text-align: center;
-    width: 100px;
+    width: 150px;
     height: 40px;
     line-height: 40px;
     cursor: pointer;  /* 设置鼠标样式 */

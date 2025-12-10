@@ -1,7 +1,7 @@
 <template>
   <div class="commodity">
     <div class="img-preview">
-      <img :src="this.HOST+commodity.photoOne" v-if="commodity.photoOne"  />
+      <img :src="commodity.photoOne" v-if="commodity.photoOne" />
     </div>
     <div>
       <div class="commodityInfo">
@@ -24,9 +24,11 @@
         </p>
       </div>
       <div class="addCart" v-if="user">
-        <AddSubtractButton  :quantity="quantity" @updateQuantity="handleUpdate"/> 
+        <AddSubtractButton  :quantity="quantity" @updateQuantity="handleUpdate"/>
+        <button class="checkoutButton" @click="instantOrder(commodity)">立即下单</button>
         <button class="addCartButton" @click="addCart(commodity)">加入购物车</button>
       </div>
+
     </div>
     <commodityTabComponent :content="commodity.instruction"/>
   </div>
@@ -99,6 +101,30 @@
         }).catch(error => alert(error))
         
       },
+      //立即下单
+      instantOrder(commodity){
+            if(!this.user){
+              this.$router.push("/login");
+              return;
+            }
+            let quantity = this.quantity;
+
+            if(quantity === 0){
+              quantity = 1;
+            }
+            if(commodity.inventory < quantity){
+              this.$message("库存不够");
+              return;
+            }
+            this.axios.post('/shoppingCart/instantOrder',{commodityId:commodity.id,quantity:quantity,userId:this.user.id}).then(response => {
+              if(response.data.code == 0){
+                this.$router.push('/order')
+              }else{
+                this.$message(response.data.msg);
+              }
+            }).catch(error => (error));
+
+      },
       ...mapActions('cart', [
         'addProductToCart'
       ])
@@ -154,21 +180,28 @@
   margin-left: 300px;
   float: left;
   margin-top: 10px;
+  display: flex; /* Use flexbox for horizontal alignment */
+  align-items: center; /* Center items vertically */
 }
-.commodity .addCartButton{
-	padding: 5px 10px 6px;
-	color: #fff;
-	border: none;
-	border-bottom: solid 1px #222;
-	border-radius: 5px;
-	box-shadow: 0 1px 3px #999;
-	text-shadow: 0 -1px 3px #444;
-	cursor: pointer;
+.commodity .addCartButton,
+.commodity .checkoutButton {
+  padding: 5px 10px 6px;
+  color: #fff;
+  border: none;
+  border-bottom: solid 1px #222;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px #999;
+  text-shadow: 0 -1px 3px #444;
+  cursor: pointer;
   background-color: #e33100;
-  display: block;
-  margin-left: 80px;
+  display: inline-block;
+  margin-left: 10px;
 }
-.addCartButton:hover {
+.commodity .checkoutButton {
+  background-color: #e33100; /* Differentiate the checkout button color */
+}
+.addCartButton:hover,
+.checkoutButton:hover {
   text-shadow: 0 1px 1px #444;
 }
 

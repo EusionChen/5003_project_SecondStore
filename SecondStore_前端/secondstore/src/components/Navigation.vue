@@ -9,7 +9,7 @@
                 </a>
             </li>
             <li v-if="!user">
-                <span class="loginSpan"><router-link to="/login">你好，请登录  </router-link><router-link to="/register"><span>免费注册</span></router-link></span>
+                <span class="loginSpan"><router-link to="/login">你好，请登录   </router-link><router-link to="/register"><span>免费注册</span></router-link></span>
             </li>
             <li v-else>
                 <span class="loginSpan">欢迎您，{{user.name}},<a href="javascript:;" @click="exit">退出登录</a></span>
@@ -56,7 +56,7 @@ export default {
     border: 1px solid palevioletred; */
 }
 li >a {
-    font-size: 5px;
+    font-size: 15px;
     text-decoration: none;
     display: block;
     color: rgb(53, 143, 80);
@@ -64,7 +64,7 @@ li >a {
     line-height: 30px;
 }
 .loginSpan{
-    font-size: 5px;
+    font-size: 15px;
     color: rgb(53, 143, 80);
     display: block;
     height: 30px;

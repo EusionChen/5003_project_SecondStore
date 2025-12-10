@@ -24,4 +24,9 @@ public class OrderServiceImpl extends ServiceImpl<OrderDao, Orders> implements O
     public IPage<OrdersInfo> pageByStatus(IPage<OrdersInfo> page, Serializable status) {
         return page.setRecords(this.baseMapper.getOrdersByStatus(page, status));
     }
+
+    @Override
+    public IPage<OrdersInfo> pagesByAll(IPage<OrdersInfo> page) {
+        return page.setRecords(this.baseMapper.getAllOrders(page));
+    }
 }

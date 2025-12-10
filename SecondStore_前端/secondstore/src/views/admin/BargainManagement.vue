@@ -9,6 +9,7 @@
             <el-table-column prop="level" label="商家等级" width="100"></el-table-column>
             <el-table-column prop="creatTime" label="订单开始时间" width="200"></el-table-column>
             <el-table-column prop="endTime" label="订单结束时间"  width="200"></el-table-column>
+            <el-table-column prop="description" label="订单状态"  width="100"></el-table-column>
             <el-table-column prop="commission" label="抽成金额" :formatter="formatterCommission" width="100" ></el-table-column>
         </el-table>
     </div>
@@ -23,7 +24,7 @@ export default {
         }
     },
     created(){
-        this.axios.get("/order",{params:{page:1}}).then(response=>{
+        this.axios.get("/order/allStatus",{params:{page:1}}).then(response=>{
             if(response.data.code == 0){
                 this.successedOrders = response.data.data.records
             }
@@ -50,7 +51,7 @@ export default {
 
 <style>
 .bargain{
-    width: 860px;
+    width: 960px;
     margin: 0 auto;
     margin-top: 20px;
 }

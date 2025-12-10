@@ -20,4 +20,9 @@ import java.util.List;
 public interface OrderDao extends BaseMapper<Orders> {
     @Select("select * from orders o join sell s on o.shop_id = s.id where o.status = #{status}")
     List<OrdersInfo> getOrdersByStatus(IPage<OrdersInfo> page, Serializable status);
+
+
+    @Select("select * from orders o join sell s on o.shop_id = s.id")
+    List<OrdersInfo> getAllOrders(IPage<OrdersInfo> page);
+
 }

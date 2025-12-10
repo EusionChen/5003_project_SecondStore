@@ -95,7 +95,41 @@ public class ShoppingCartController extends ApiController {
         }
         return failed("操作失败");
     }
+    //立即下单该商品
+    @PostMapping("instantOrder")
+    public R instantOrderCommodities(@RequestBody ShoppingCart shoppingCart){
+        List<Orders> orders = new ArrayList<>();
+        List<Commodity> commodities = new ArrayList<>();
+        Commodity commodity = commodityService.getById(shoppingCart.getCommodityId());
+        int inventory = commodity.getInventory() - shoppingCart.getQuantity();
+        if (inventory < 0) {
+            return failed("库存不足");
+        }
+        commodity.setInventory(inventory);
+        Orders order = new Orders();
+        order.setCommodityId(commodity.getId());
+        order.setQuantity(shoppingCart.getQuantity());
+        if (commodity.getDiscount() == null || commodity.getDiscount() == 0.0) {
+            order.setAmount(commodity.getPrice() * shoppingCart.getQuantity());
+        }
+        else {
+            double amount = commodity.getDiscount() * commodity.getPrice() * shoppingCart.getQuantity();
+            amount = new BigDecimal(amount).setScale(3, BigDecimal.ROUND_HALF_UP).doubleValue();
+            order.setAmount(amount);
+        }
+        order.setUserId(shoppingCart.getUserId());
+        order.setShopId(commodity.getShopId());
 
+        orders.add(order);
+        commodities.add(commodity);
+        //直接将该商品作为独立购物车订单 立即结算
+        orderService.saveBatch(orders);
+        commodityService.updateBatchById(commodities);
+
+        return success(orders);
+    }
+
+    //结算商品
     @PostMapping("checkOut")
     public R checkOutShoppingCart(@RequestBody List<ShoppingCart> shoppingCarts) {
         List<Orders> orders = new ArrayList<>();
@@ -103,7 +137,9 @@ public class ShoppingCartController extends ApiController {
         for (ShoppingCart shoppingCart : shoppingCarts) {
             Commodity commodity = commodityService.getById(shoppingCart.getCommodityId());
             int inventory = commodity.getInventory() - shoppingCart.getQuantity();
-            if (inventory < 0) return failed("库存不足");
+            if (inventory < 0) {
+                return failed("库存不足");
+            }
             commodity.setInventory(inventory);
             Orders order = new Orders();
             order.setCommodityId(commodity.getId());

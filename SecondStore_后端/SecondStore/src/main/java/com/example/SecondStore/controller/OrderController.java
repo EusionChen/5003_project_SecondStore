@@ -2,12 +2,14 @@ package com.example.SecondStore.controller;
 
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.api.ApiController;
 import com.baomidou.mybatisplus.extension.api.R;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.SecondStore.entity.Commodity;
 import com.example.SecondStore.entity.Orders;
 import com.example.SecondStore.entity.User;
+import com.example.SecondStore.entity.vo.OrdersInfo;
 import com.example.SecondStore.service.*;
 import com.example.SecondStore.entity.MiddleCount;
 import lombok.extern.slf4j.Slf4j;
@@ -68,6 +70,17 @@ public class OrderController extends ApiController {
     public R selectAll(@RequestParam("page") long page){
         return success(this.orderService.pageByStatus(new Page<>(page, 20),8));
     }
+    @GetMapping("allStatus")
+    public R selectAllStatusOrders(@RequestParam("page") long page){
+        IPage<OrdersInfo> allOrders = this.orderService.pagesByAll(new Page<>(page, 20));
+        List<OrdersInfo> ordersInfos = allOrders.getRecords();
+        for(OrdersInfo ordersInfo : ordersInfos){
+            ordersInfo.setDescriptionBasedOnStatus();
+            //控制层更新一下订单状态描述属性
+        }
+        return success(allOrders);
+    }
+
 
     /**
      * 修改数据

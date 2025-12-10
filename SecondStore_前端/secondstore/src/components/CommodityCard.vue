@@ -2,7 +2,7 @@
     <div class="commodityCard">
         <router-link :to="sell?'/shop/commodity/'+item.id:'/commodity/'+item.id"> 
             <div class="p-img">
-                <a><img  :src="this.HOST+item.photoOne"></a>
+                <a><img :src="item.photoOne" /></a>
             </div>
             <div class="p-price">{{item.price*item.discount | currency}}<span v-if="item.discount!=1"><i class="price">[{{item.price | currency}}]</i></span></div>
             <div class="p-name"><h5>{{item.name}}</h5></div>

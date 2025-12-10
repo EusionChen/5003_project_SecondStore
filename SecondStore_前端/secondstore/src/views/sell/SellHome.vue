@@ -60,7 +60,7 @@ export default {
     padding-left: 10%;
 }
 li >a {
-    font-size: 5px;
+    font-size: 15px;
     text-decoration: none;
     display: block;
     color: rgb(53, 143, 80);
@@ -68,7 +68,7 @@ li >a {
     line-height: 30px;
 }
 .loginSpan{
-    font-size: 5px;
+    font-size: 15px;
     color: rgb(53, 143, 80);
     display: block;
     height: 30px;

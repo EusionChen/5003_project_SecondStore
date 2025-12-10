@@ -6,7 +6,9 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurationSupp
 
 @Configuration
 public class MyInterceptorConfig extends WebMvcConfigurationSupport {
-    private String UPLOAD_FOLDER = "C:\\Users\\Administrator\\Desktop\\软件开发实践\\img";
+
+    //改一下存有商品图片的指定目录
+    private String UPLOAD_FOLDER = "E:\\work\\projects\\SecondStore\\SecondStore_前端\\secondstore\\public\\img";
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {

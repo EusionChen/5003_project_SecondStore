@@ -41,7 +41,7 @@ public class Commodity implements Serializable {
     
     private String instruction;
     
-    //0:待审核,1:发布,2:锁定,3:下架
+    //0:待审核,1:发布,2:锁定,3:下架v
     private Integer status;
     
     //平均分数(5分制)

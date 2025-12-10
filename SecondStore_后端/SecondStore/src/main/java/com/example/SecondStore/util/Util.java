@@ -9,8 +9,9 @@ import java.util.UUID;
 
 @Slf4j
 public class Util {
+    //直接存前端的目录下
     public final static String IMAGE_PATH =
-            "C:\\Users\\Administrator\\Desktop\\软件开发实践\\img\\";
+            "E:\\work\\projects\\SecondStore\\SecondStore_前端\\secondstore\\public\\img\\";
 
     public static String SaveImage(MultipartFile file) throws IOException {
         //获取上传文件名,包含后缀

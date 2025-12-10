@@ -15,4 +15,7 @@ import java.io.Serializable;
  */
 public interface OrderService extends IService<Orders> {
     IPage<OrdersInfo> pageByStatus(IPage<OrdersInfo> page, Serializable status);
+
+    IPage<OrdersInfo> pagesByAll(IPage<OrdersInfo> page);
+
 }

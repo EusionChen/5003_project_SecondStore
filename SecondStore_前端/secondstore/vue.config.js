@@ -1,4 +1,5 @@
 module.exports = {
+    //publicPath: '/',
     devServer: {
       proxy: {
         // /api是后台数据接口的上下文路径
